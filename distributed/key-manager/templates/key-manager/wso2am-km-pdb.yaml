@@ -24,4 +24,4 @@ spec:
   minAvailable: {{ .Values.wso2.deployment.minAvailable | quote }}
   selector:
     matchLabels:
-      deployment: {{ template "apim-helm-km.fullname" . }}-deployment
+      deployment: {{ template "apim-helm-km.fullname" . }}

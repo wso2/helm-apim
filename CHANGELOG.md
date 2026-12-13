@@ -21,6 +21,13 @@ gateway, key-manager, traffic-manager) share a single version. Versions follow t
 - `kubernetes.hostAliases` to all charts to add Pod `hostAliases` entries, e.g. to resolve the
   internal hostname to the pod itself.
 
+### Fixed
+- The PodDisruptionBudgets in the distributed control-plane, gateway, key-manager and
+  traffic-manager charts selected `deployment: <fullname>-deployment`, a label no Pod carries, so
+  none of them matched a Pod and none of them limited how many Pods a node drain or a cluster
+  upgrade could evict at once. The selectors now match the `deployment: <fullname>` label the
+  Deployments set.
+
 ### Docs
 - Regenerated helm-docs for all charts.
 
